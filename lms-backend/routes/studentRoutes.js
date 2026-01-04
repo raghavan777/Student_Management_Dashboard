@@ -18,13 +18,14 @@ router.post("/", async (req, res) => {
 });
 
 router.put("/:id", async (req, res) => {
-  const updatedStudent = await Student.findByIdAndUpdate(
+  const student = await Student.findByIdAndUpdate(
     req.params.id,
-    { name: req.body.name },
+    req.body,
     { new: true }
   );
-  res.json(updatedStudent);
+  res.json(student);
 });
+
 
 router.delete("/:id", async (req, res) => {
   await Student.findByIdAndDelete(req.params.id);

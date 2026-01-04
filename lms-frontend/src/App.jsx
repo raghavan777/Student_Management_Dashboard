@@ -4,18 +4,23 @@ import Dashboard from "./pages/Dashboard";
 import Courses from "./pages/Courses";
 import Students from "./pages/Students";
 import Enroll from "./pages/Enroll";
+import Books from "./pages/Books";
 
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="flex">
+      <div className="app-container">
+        {/* Sidebar */}
         <Sidebar />
-        <div className="p-6 flex-1">
+
+        {/* Main Content */}
+        <div className="main-content">
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/courses" element={<Courses />} />
             <Route path="/students" element={<Students />} />
             <Route path="/enroll" element={<Enroll />} />
+            <Route path="/books" element={<Books />} />
           </Routes>
         </div>
       </div>
