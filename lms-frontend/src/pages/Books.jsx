@@ -87,7 +87,7 @@ export default function Books() {
   };
 
   return (
-    <div>
+    <div className="books-page">
       {/* HEADER */}
       <div className="books-header">
         <div>

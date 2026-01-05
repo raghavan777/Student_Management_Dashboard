@@ -9,23 +9,22 @@ export default function Dashboard() {
     books: 0,
   });
 
-  const loadStats = async () => {
-    const [s, c, e, b] = await Promise.all([
-      API.get("/students"),
-      API.get("/courses"),
-      API.get("/enroll"),
-      API.get("/books"),
-    ]);
-
-    setStats({
-      students: s.data.length,
-      courses: c.data.length,
-      enrollments: e.data.length,
-      books: b.data.length,
-    });
-  };
-
   useEffect(() => {
+    const loadStats = async () => {
+      const [s, c, e, b] = await Promise.all([
+        API.get("/students"),
+        API.get("/courses"),
+        API.get("/enroll"),
+        API.get("/books"),
+      ]);
+
+      setStats({
+        students: s.data.length,
+        courses: c.data.length,
+        enrollments: e.data.length,
+        books: b.data.length,
+      });
+    };
     loadStats();
   }, []);
 
@@ -33,24 +32,35 @@ export default function Dashboard() {
     <div>
       <h1>Dashboard</h1>
 
-      <div className="dashboard-cards">
-        <div className="card">
-          <p>Total Students</p>
-          <h3>{stats.students}</h3>
-        </div>
-        <div className="card">
-          <p>Total Courses</p>
-          <h3>{stats.courses}</h3>
-        </div>
-        <div className="card">
-          <p>Total Enrollments</p>
-          <h3>{stats.enrollments}</h3>
-        </div>
-        <div className="card">
-          <p>Total Books</p>
-          <h3>{stats.books}</h3>
+      <div className="welcome-banner">
+        <div>
+          <h1>Welcome to LMS Dashboard 🎓</h1>
+          <p>Manage students, courses, enrollments and library books</p>
         </div>
       </div>
+
+      <div className="dashboard-cards">
+        <div className="card stat students">
+          <p>Students</p>
+          <h3>{stats.students}</h3>
+      </div>
+
+      <div className="card stat courses">
+        <p>Courses</p>
+        <h3>{stats.courses}</h3>
+      </div>
+
+      <div className="card stat enrollments">
+        <p>Enrollments</p>
+        <h3>{stats.enrollments}</h3>
+      </div>
+
+      <div className="card stat books">
+        <p>Books</p>
+        <h3>{stats.books}</h3>
+      </div>
+    </div>
+
     </div>
   );
 }

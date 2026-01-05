@@ -4,11 +4,9 @@ import API from "../services/api";
 export default function Students() {
   const [students, setStudents] = useState([]);
   const [name, setName] = useState("");
-
   const [editId, setEditId] = useState(null);
   const [editName, setEditName] = useState("");
 
-  // LOAD STUDENTS (READ)
   const loadStudents = async () => {
     const res = await API.get("/students");
     setStudents(res.data);
@@ -18,30 +16,21 @@ export default function Students() {
     loadStudents();
   }, []);
 
-  // CREATE
   const addStudent = async () => {
-    if (!name.trim()) {
-      alert("Enter student name");
-      return;
-    }
+    if (!name.trim()) return alert("Enter student name");
     await API.post("/students", { name });
     setName("");
     loadStudents();
   };
 
-  // DELETE
   const deleteStudent = async (id) => {
-    if (!window.confirm("Delete this student?")) return;
+    if (!window.confirm("Delete student?")) return;
     await API.delete(`/students/${id}`);
     loadStudents();
   };
 
-  // UPDATE
   const updateStudent = async () => {
-    if (!editName.trim()) {
-      alert("Name cannot be empty");
-      return;
-    }
+    if (!editName.trim()) return;
     await API.put(`/students/${editId}`, { name: editName });
     setEditId(null);
     setEditName("");
@@ -49,13 +38,11 @@ export default function Students() {
   };
 
   return (
-    <div>
+    <div className="students-page">
       <h1>Students</h1>
 
-      {/* CREATE SECTION */}
-      <div style={{ marginBottom: "20px" }}>
+      <div className="card" style={{ marginBottom: 20 }}>
         <input
-          type="text"
           placeholder="Student Name"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -63,19 +50,17 @@ export default function Students() {
         <button onClick={addStudent}>Add Student</button>
       </div>
 
-      {/* READ TABLE */}
       <table>
         <thead>
           <tr>
-            <th>Student Name</th>
+            <th>Student</th>
             <th>Actions</th>
           </tr>
         </thead>
-
         <tbody>
           {students.length === 0 ? (
             <tr>
-              <td colSpan="2">No students found</td>
+              <td colSpan="2" className="empty-state">No students found</td>
             </tr>
           ) : (
             students.map((s) => (
@@ -90,19 +75,13 @@ export default function Students() {
                     s.name
                   )}
                 </td>
-
                 <td>
                   {editId === s._id ? (
                     <>
-                      <button className="edit" onClick={updateStudent}>
-                        Save
-                      </button>
+                      <button className="edit" onClick={updateStudent}>Save</button>
                       <button
                         className="delete"
-                        onClick={() => {
-                          setEditId(null);
-                          setEditName("");
-                        }}
+                        onClick={() => setEditId(null)}
                       >
                         Cancel
                       </button>
